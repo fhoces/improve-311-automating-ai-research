@@ -1,0 +1,3 @@
+Gates of row 311 (real runs, no made-up data; the model has no data).
+gate (a), the authors' engine evaluated unchanged in node (code/engine_wrapper.js), main shock at the simulator's own values: singularity 5.53999999999997, the same value the stage B re-run read in headless Chrome (wiki, re-run log section 5): passed
+gate (b), our code (code/dhhk_model.py, date_rk4_simulator_rule) at the simulator's own values, RK4 dt 0.02 and the simulator's 6 ln 2 rule: 5.53999999999997, identical to gate (a): passed

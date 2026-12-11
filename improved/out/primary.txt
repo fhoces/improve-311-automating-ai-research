@@ -1,0 +1,9 @@
+Primary run, row 311 (our code from the paper, inputs as printed in the October 2026 version)
+python 3.11.11, numpy 1.26.4, scipy 1.13.1
+spec: alpha_L 0.6, rS 1, rH 5, rA 0.32, lambda 1, nS 1.10, nH 0.074, nA 0.04, nY 0.01, delta_K 0.07, K/Y 4, delta_C 0.20;
+      shock fS 1, fH fA fY 0.05; stop when output growth d ln Y/dt reaches 100 per year (10,000% per year);
+      solve_ivp DOP853, rtol 1e-10, atol 1e-12, horizon 40 years
+explosion condition: 1.3266666666666667
+singularity date (years after the shock): 5.858834851421021
+published (Figure 6, vector reading): 5.87; band 5.6352 to 6.1048; difference -0.19 percent
+verdict: match

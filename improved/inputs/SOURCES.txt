@@ -1,0 +1,8 @@
+Inputs of this improvement (10 December 2026)
+
+- The paper's parameter values: printed in the October 2026 version, https://thomas-houlden.com/assets/DHHK_oct26.pdf
+  (sha256 of the copy read: 38ed1718d7797688ddf9ebf2edc96d1d539d0ac2fb08b503e508842821f...b58b).
+- The authors' Automation Shock Simulator: https://github.com/thoulden/DHHK_BGP_Calculator, commit 6da6c5ad (index.html,
+  sha256 851165c3...1ed3), used unchanged for the gate checks through code/engine_wrapper.js.
+- Figure 6 of the October 2026 version, read from its vector drawing by code/fig6_curves.py.
+No data file is needed: the model's inputs are parameters printed in the paper.

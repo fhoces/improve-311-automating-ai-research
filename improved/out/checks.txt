@@ -1,0 +1,29 @@
+Checks of row 311, our code (code/dhhk_model.py) with the paper values unless said otherwise. Pairs: ours | paper (line of the October text 3.txt, or the NBER text 2.txt).
+
+MAIN OUTPUT
+singularity date, main experiment: 5.8588 | 5.87 (Figure 6, PDF page 32, dash-dot line read from the vector drawing, 5.8655; project lead's level) ; difference -0.19 percent; band 5.6352 to 6.1048: MATCH
+same, against the text: 5.8588 | "less than six years" (3.txt line 1527): consistent; NBER "6" (2.txt line 1753) and "within six years" (2.txt lines 44 to 45): consistent
+gate (b), our code at the simulator values and rule: 5.53999999999997 | authors' engine 5.53999999999997 (out/engine_runs.tsv): identical
+READING FLAG: under the other reading of footnote 21 (any of the four growth rates reaches 10,000% per year) the date is 5.6343, 0.0009 years below the band edge 5.6352: outside the band. Under that reading the level would stay 5. The primary reading (output growth) was fixed in the plan before any run with the paper values (out/choices.tsv).
+blowup date the thresholds approach (footnote 21: the threshold approximates the singularity date): output at 100,000 per year 5.8671; any series at 100,000 per year 5.8669 | 5.87: both in band (supporting check, not the primary)
+path check, software (blue) reaches 1584 per year at: 5.8521 | Figure 6 curve leaves the frame at 5.8505 (not a stopping rule: the figure is drawn past both readings)
+path check, hardware (orange) reaches 1584 per year at: 5.8663 | Figure 6 curve leaves the frame at 5.8646 (not a stopping rule: the figure is drawn past both readings)
+path check, general TFP (green) reaches 1584 per year at: 5.8670 | Figure 6 curve leaves the frame at 5.8656 (not a stopping rule: the figure is drawn past both readings)
+path check, output (purple) reaches 1584 per year at: 5.8666 | Figure 6 curve leaves the frame at 5.8649 (not a stopping rule: the figure is drawn past both readings)
+
+CALIBRATION (no main output)
+capital investment rate a_K = (gY + delta_K) K/Y: 0.4053 | 0.41 (3.txt line 1485): match to the printed digits
+compute investment to stock ratio gH + gY + delta_C: 0.6013 | 0.6 (3.txt line 1496): match to the printed digit; with the simulator's 0.30 it is 0.7013
+BGP growth: gS 1.1000, gH 0.3700, gA 0.0128 | 110%, 37% (3.txt line 1453), rA nA = 0.32 x 4% (Table 3, line 1460)
+explosion condition, main experiment: 1.3267 | 1.33 (NBER Figure 9 legend, "EC=1.33", read by the triage) and the coefficients of (60), 0.53 for fA: 0.5333
+
+OTHER DATES IN THE TEXT (same rule as the primary)
+uniform f = 0.10 (EC 0.753): none by 40 years | converges, no singularity (3.txt Figure 7, EC=0.75; NBER 2.txt lines 1746 to 1747)
+uniform f = 0.13 (EC 0.979): none by 40 years | knife-edge, no singularity (3.txt line 1577; legend "EC=1.00")
+uniform f = 0.15 (EC 1.130): 16.2884 | 16 years (3.txt line 1579; Figure 7 note "roughly 16")
+uniform f = 0.20 (EC 1.507): 8.6700 | within 9 years (3.txt line 1580; Figure 7 note "roughly ... 9")
+uniform f = 1.00 (EC 7.533): 1.1712 | just one year after the shock (3.txt line 1639, Figure 8)
+knife-edge f for uniform automation (EC = 1): 0.1327 | 13% (Table 4, 3.txt lines 1395 to 1397); the Figure 7 legend prints EC=1.00 for f = 0.13, whose EC is 0.979 (a rounding in the legend, recorded as a note)
+fS = 0.8, f-S = 0.05 (EC 1.127): 16.1702 with the October rule; 14.5310 with the NBER 200% rule | 16 years (NBER 2.txt lines 1753 to 1755; not in the October text)
+
+Verdict: the main output matches under the project lead's rule. Data checks: none apply (the paper uses no data); the printed calibration ratios match.
